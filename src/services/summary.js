@@ -1,6 +1,7 @@
 import { buildCard, personPlan, planMessage, transferReasons, whatsappLink } from '../money/card.js';
 import { toDay } from '../lib/dates.js';
 import { compute, tripStatus, tripJson, shareUrlFor, lastUpdated, recentActivity } from './tripData.js';
+import { socketsOn } from '../live.js';
 
 /** Everything the organizer dashboard needs, worked out by the engine. */
 export async function organizerSummary(req, trip, data, activity = null) {
@@ -68,6 +69,7 @@ export async function publicSummary(req, trip, data, activity = null) {
   return {
     ...rest,
     viewOnly: true,
+    liveSocket: socketsOn(),
     isOwner: Boolean(req.session?.userId) && String(req.session.userId) === String(trip.ownerId),
     members: full.members.map(({ phone: _p, upiId: _u, ...m }) => m),
   };
@@ -90,7 +92,7 @@ export async function publicCard(req, trip, data, memberId) {
     shareUrl: shareUrlFor(req, trip),
   });
   if (!card) return null;
-  return { trip: publicTrip(trip), card, updatedAt: await lastUpdated(trip) };
+  return { trip: publicTrip(trip), card, updatedAt: await lastUpdated(trip), liveSocket: socketsOn() };
 }
 
 export const publicTrip = (trip) => ({ name: trip.name, place: trip.place ?? '', startDate: toDay(trip.startDate), endDate: toDay(trip.endDate) });

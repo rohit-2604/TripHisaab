@@ -5,3 +5,8 @@ coverage/
 node_modules/
 backups/
 ui-shots/
+
+# Copied in by scripts/vercel-build.js on Vercel
+public/js/format.js
+public/strings/
+.vercel

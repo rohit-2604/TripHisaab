@@ -484,6 +484,8 @@ await load({ first: firstLoad });
 // On the share link, redraw as soon as the owner changes anything.
 if (viewOnly) {
   watchTrip(token, {
+    socket: s?.liveSocket !== false,
+    since: s?.updatedAt,
     onChange: async () => {
       await load({ quiet: true });
       flash(t('views.justUpdated'));

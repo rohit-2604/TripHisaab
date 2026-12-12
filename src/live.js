@@ -60,6 +60,7 @@ export function attachLive(server, { path = '/ws', heartbeatMs = 30000 } = {}) {
   }, heartbeatMs);
   timer.unref();
   wss.on('close', () => clearInterval(timer));
+  globalThis.__triphisaabLiveSockets = true;
   return wss;
 }
 
@@ -75,6 +76,9 @@ export async function notifyTrip(tripId) {
     } else send(ws, 'changed');
   }
 }
+
+/** True when this server takes WebSockets (npm start, Docker, Fly); false on Vercel. */
+export const socketsOn = () => globalThis.__triphisaabLiveSockets === true;
 
 /** Number of sockets watching a trip (for tests). */
 export const watchers = (tripId) => rooms.get(String(tripId))?.size ?? 0;

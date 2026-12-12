@@ -479,7 +479,7 @@
     "editThisTrip": "You made this trip: open it to make changes",
     "restNotDecided": "{amount} is not paid yet. Nobody is chosen to pay it yet.",
     "paymentsSubView": "{n} payments, newest first",
-    "live": "Changes show up here straight away.",
+    "live": "Changes show up here on their own, no need to refresh.",
     "justUpdated": "Just updated"
   },
   "split2": {

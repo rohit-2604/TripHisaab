@@ -122,11 +122,15 @@ function breakdown(data) {
 }
 
 /** quiet: a live refresh; if it fails, keep what is on screen. */
+let shownAt = null; // the trip's updatedAt this page was drawn with
+let liveSocket = true; // whether the server takes WebSockets
 async function show({ quiet = false } = {}) {
   try {
     if (!memberId) names(await get(`/api/public/${token}`));
     else {
       const data = await get(`/api/public/${token}/${memberId}`);
+      shownAt = data.updatedAt;
+      liveSocket = data.liveSocket !== false;
       if (sub === 'breakdown') breakdown(data);
       else card(data);
     }
@@ -141,6 +145,8 @@ await show();
 document.body.classList.remove('loading');
 // Redraw as soon as the trip's owner changes anything.
 watchTrip(token, {
+  socket: liveSocket,
+  since: shownAt,
   onChange: async () => {
     if (await show({ quiet: true })) flash(t('views.justUpdated'));
   },

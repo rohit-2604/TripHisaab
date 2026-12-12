@@ -38,6 +38,13 @@ export function publicApiRoutes() {
     });
   });
 
+  // When the trip last changed: where WebSockets aren't available (Vercel), share-link pages
+  // check this every few seconds and redraw when it moves.
+  router.get('/:token/version', async (req, res) => {
+    const trip = await tripByToken(req.params.token);
+    res.json({ updatedAt: await lastUpdated(trip) });
+  });
+
   // The whole trip, view only.
   router.get('/:token/summary', async (req, res) => {
     const trip = await tripByToken(req.params.token);

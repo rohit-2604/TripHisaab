@@ -278,6 +278,14 @@ describe('the Darjeeling trip, end to end', () => {
     expect(text).not.toContain('9876543210');
     expect(text).not.toContain('okaxis');
     expect(pub.body.whatsapp).toBeUndefined();
+    // Where there are no WebSockets, pages check when the trip last changed: it matches the
+    // summary, and moves when the owner changes something.
+    const v1 = (await request(app).get(`/api/public/${token}/version`)).body.updatedAt;
+    expect(v1).toBe(pub.body.updatedAt);
+    await new Promise((r) => setTimeout(r, 5));
+    expect((await o.patch(`/api/trips/${tripId}`, { name: s.trip.name })).status).toBe(200);
+    expect((await request(app).get(`/api/public/${token}/version`)).body.updatedAt).not.toBe(v1);
+    expect((await request(app).get(`/api/public/${'A'.repeat(22)}/version`)).status).toBe(404);
     // The owner, logged in, is told they can edit.
     expect((await o.get(`/api/public/${token}/summary`)).body.isOwner).toBe(true);
     // The trip page itself is served for the link.
