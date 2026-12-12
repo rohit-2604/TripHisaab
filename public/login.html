@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" data-title="auth.loginTitle">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#efe8fd">
+<title>TripHisaab</title>
+<link rel="stylesheet" href="/css/app.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script type="module" src="/js/pages/login.js"></script>
+</head>
+<body class="loading">
+<header class="topbar"><a class="round" href="/" data-t-aria-label="app.back"><svg class="i" aria-hidden="true"><use href="/icons.svg#chevron-left"/></svg></a><span></span><span></span></header>
+<main>
+  <div class="page-head">
+    <span class="brand"><span class="mark"><svg class="i sm" aria-hidden="true"><use href="/icons.svg#rupee"/></svg></span><span data-t="app.name"></span></span>
+    <h1 class="mt" data-t="auth.loginTitle"></h1>
+  </div>
+  <form id="form" class="form-card" novalidate>
+    <label for="email" data-t="auth.email"></label>
+    <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required>
+    <label for="password" data-t="auth.password"></label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required>
+    <p class="error" id="error" role="alert"></p>
+    <button class="wide mt" data-t="auth.login"></button>
+  </form>
+  <p class="mt"><a href="/signup" data-t="auth.noAccount"></a></p>
+</main>
+</body>
+</html>

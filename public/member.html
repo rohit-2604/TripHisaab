@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" data-title="app.name">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#efe8fd">
+<title>TripHisaab</title>
+<link rel="stylesheet" href="/css/app.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script type="module" src="/js/pages/member.js"></script>
+</head>
+<body class="loading">
+<header class="topbar">
+  <a class="round hidden" id="back" data-t-aria-label="app.back"><svg class="i" aria-hidden="true"><use href="/icons.svg#chevron-left"/></svg></a>
+  <span class="title brand"><span class="mark"><svg class="i sm" aria-hidden="true"><use href="/icons.svg#rupee"/></svg></span><span data-t="app.name"></span></span>
+  <span></span>
+</header>
+<main>
+  <section class="header-card">
+    <h1 id="trip-name"></h1>
+    <p class="muted small" id="trip-where"></p>
+  </section>
+  <div id="view" aria-live="polite"></div>
+  <p class="muted small mt" id="updated"></p>
+  <a class="makeyours" href="/signup"><svg class="i sm" aria-hidden="true"><use href="/icons.svg#pin"/></svg><span data-t="app.makeYours"></span></a>
+</main>
+</body>
+</html>

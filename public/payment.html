@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" data-title="payment.title">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#efe8fd">
+<title>TripHisaab</title>
+<link rel="stylesheet" href="/css/app.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script type="module" src="/js/pages/payment.js"></script>
+</head>
+<body class="loading">
+<header class="topbar">
+  <a class="round" id="back" href="/trips" data-t-aria-label="app.back"><svg class="i" aria-hidden="true"><use href="/icons.svg#chevron-left"/></svg></a>
+  <h1 class="title" data-t="payment.title"></h1>
+  <span></span>
+</header>
+<main>
+  <p class="notice hidden" id="was"></p>
+  <form id="form" novalidate>
+    <div class="segmented two" role="radiogroup" data-t-aria-label="payment.kind">
+      <label><input type="radio" name="kind" value="cost" checked><span data-t="payment.towardCost"></span></label>
+      <label><input type="radio" name="kind" value="person"><span data-t="payment.toPerson"></span></label>
+    </div>
+
+    <p class="notice hidden" id="no-costs"><span data-t="payment.noCosts"></span> <a id="add-cost-link" data-t="payment.addCost"></a></p>
+    <p class="notice hidden" id="no-people"><span data-t="payment.noPeople"></span> <a id="add-people-link" data-t="payment.addPeople"></a></p>
+    <div class="form-card mt">
+      <label for="payer" data-t="payment.payer"></label>
+      <select id="payer" name="payer" required></select>
+
+      <div id="cost-field">
+        <label for="cost" data-t="payment.cost"></label>
+        <select id="cost" name="cost"></select>
+      </div>
+      <div id="payee-field" class="hidden">
+        <label for="payee" data-t="payment.payee"></label>
+        <select id="payee" name="payee"></select>
+      </div>
+
+      <div class="field-row">
+        <div>
+          <label for="amount" data-t="payment.amount"></label>
+          <input id="amount" name="amount" inputmode="decimal" autocomplete="off" required>
+        </div>
+        <div>
+          <label for="date" data-t="payment.date"></label>
+          <input id="date" name="paidOn" type="date">
+        </div>
+      </div>
+      <p class="hint" id="amount-hint" aria-live="polite"></p>
+      <div class="row" id="amount-picks"></div>
+      <label for="method" data-t="payment.method"></label>
+      <select id="method" name="method"></select>
+      <label for="note"><span data-t="payment.note"></span> <span class="muted">(<span data-t="app.optional"></span>)</span></label>
+      <input id="note" name="note" maxlength="200" autocomplete="off">
+    </div>
+
+    <p class="error" id="error" role="alert"></p>
+    <p class="sentence" id="sentence" aria-live="polite"></p>
+    <button class="wide mt" id="save" data-t="payment.save"></button>
+    <button type="button" class="danger wide mt hidden" id="delete" data-t="payment.deletePayment"></button>
+  </form>
+</main>
+</body>
+</html>

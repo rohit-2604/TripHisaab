@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" data-title="people.title">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#efe8fd">
+<title>TripHisaab</title>
+<link rel="stylesheet" href="/css/app.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script type="module" src="/js/pages/people.js"></script>
+</head>
+<body class="loading">
+<header class="topbar">
+  <a class="round" id="back" href="/trips" data-t-aria-label="app.back"><svg class="i" aria-hidden="true"><use href="/icons.svg#chevron-left"/></svg></a>
+  <h1 class="title" data-t="people.title"></h1>
+  <span></span>
+</header>
+<main>
+  <p class="muted small" id="trip-name"></p>
+  <ul class="list" id="people"></ul>
+  <p class="empty hidden" id="empty" data-t="people.empty"></p>
+
+  <form id="form" class="form-card mt" novalidate>
+    <h2 id="form-title" class="mt" data-t="people.add"></h2>
+    <label for="name" data-t="people.name"></label>
+    <input id="name" name="name" required maxlength="60" autocomplete="off">
+    <label for="upi"><span data-t="people.upi"></span> <span class="muted">(<span data-t="app.optional"></span>)</span></label>
+    <input id="upi" name="upiId" maxlength="100" autocomplete="off" autocapitalize="none" spellcheck="false" data-t-placeholder="people.upiPlaceholder">
+    <label for="phone"><span data-t="people.phone"></span> <span class="muted">(<span data-t="app.optional"></span>)</span></label>
+    <input id="phone" name="phone" type="tel" inputmode="tel" maxlength="20" autocomplete="off">
+    <p class="error" id="error" role="alert"></p>
+    <div class="pair mt">
+      <button type="button" class="secondary hidden" id="cancel" data-t="app.cancel"></button>
+      <button id="save" data-t="people.add"></button>
+    </div>
+  </form>
+</main>
+</body>
+</html>

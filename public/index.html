@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" data-title="app.name">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#efe8fd">
+<title>TripHisaab</title>
+<link rel="stylesheet" href="/css/app.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script type="module" src="/js/pages/home.js"></script>
+</head>
+<body class="loading">
+<header class="topbar">
+  <span class="brand"><span class="mark"><svg class="i sm" aria-hidden="true"><use href="/icons.svg#rupee"/></svg></span></span>
+  <span></span>
+  <a class="end button quiet" href="/login" data-t="auth.login"></a>
+</header>
+<main class="onboard">
+  <section class="slide" data-slide="0">
+    <div class="art" aria-hidden="true">
+      <div class="blob"></div>
+      <div class="phone">
+        <span class="icon-tile cat-stay"><svg class="i"><use href="/icons.svg#cat-stay"/></svg></span>
+        <div class="mini"><span>₹16,000</span></div>
+        <div class="bar fill"></div><div class="bar"></div>
+        <div class="mini"><span>₹4,000</span><span>₹12,000</span></div>
+      </div>
+      <div class="floater f1"><span class="icon-tile tint-green"><svg class="i sm"><use href="/icons.svg#check"/></svg></span><span data-t="onboard.artAdvance"></span></div>
+      <div class="floater f2"><span class="icon-tile tint-orange"><svg class="i sm"><use href="/icons.svg#clock"/></svg></span><span data-t="onboard.artDue"></span></div>
+    </div>
+    <h1 data-t="onboard.t1"></h1>
+    <p data-t="onboard.p1"></p>
+  </section>
+  <section class="slide hidden" data-slide="1">
+    <div class="art" aria-hidden="true">
+      <div class="blob"></div>
+      <div class="phone">
+        <span class="avatar sm">D</span>
+        <div class="mini amount-owe"><span data-t="onboard.artOwe"></span></div>
+        <div class="bar"></div>
+        <div class="mini"><span data-t="onboard.artPay"></span></div>
+        <div class="bar fill"></div>
+      </div>
+      <div class="floater f1"><span class="icon-tile tint-violet"><svg class="i sm"><use href="/icons.svg#users"/></svg></span>4</div>
+      <div class="floater f2"><span class="icon-tile tint-blue"><svg class="i sm"><use href="/icons.svg#link"/></svg></span></div>
+    </div>
+    <h1 data-t="onboard.t2"></h1>
+    <p data-t="onboard.p2"></p>
+  </section>
+  <section class="slide hidden" data-slide="2">
+    <div class="art" aria-hidden="true">
+      <div class="blob"></div>
+      <div class="phone">
+        <span class="icon-tile tint-violet"><svg class="i"><use href="/icons.svg#send"/></svg></span>
+        <div class="mini"><span>₹2,800</span></div>
+        <div class="bar fill"></div><div class="bar"></div>
+        <div class="mini"><span data-t="onboard.artUpi"></span></div>
+      </div>
+      <div class="floater f1"><span class="icon-tile tint-green"><svg class="i sm"><use href="/icons.svg#message"/></svg></span><span data-t="onboard.artShared"></span></div>
+      <div class="floater f3"><span class="icon-tile tint-orange"><svg class="i sm"><use href="/icons.svg#rupee"/></svg></span>₹0</div>
+    </div>
+    <h1 data-t="onboard.t3"></h1>
+    <p data-t="onboard.p3"></p>
+  </section>
+  <div class="onboard-foot">
+    <div class="dots" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
+    <div class="row">
+      <a class="button quiet" href="/signup" id="skip" data-t="onboard.skip"></a>
+      <button type="button" id="next"><span data-t="onboard.next"></span><svg class="i sm" aria-hidden="true"><use href="/icons.svg#chevron-right"/></svg></button>
+      <a class="button hidden" href="/signup" id="start" data-t="onboard.getStarted"></a>
+    </div>
+  </div>
+</main>
+</body>
+</html>

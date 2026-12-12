@@ -1,0 +1,7 @@
+.env
+.env.*.local
+.env.production
+coverage/
+node_modules/
+backups/
+ui-shots/

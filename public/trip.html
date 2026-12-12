@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" data-title="trips.title">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#efe8fd">
+<title>TripHisaab</title>
+<link rel="stylesheet" href="/css/app.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script type="module" src="/js/pages/trip.js"></script>
+</head>
+<body class="loading">
+<header class="topbar">
+  <a class="round" id="back" href="/trips" data-t-aria-label="nav.trips"><svg class="i" aria-hidden="true"><use href="/icons.svg#chevron-left"/></svg></a>
+  <h1 class="title" id="name"></h1>
+  <a class="round end" id="share-top" data-t-aria-label="dashboard.shareLink"><svg class="i" aria-hidden="true"><use href="/icons.svg#share"/></svg></a>
+</header>
+<main>
+  <p class="error" id="error" role="alert"></p>
+  <p class="notice view-only-note hidden" id="view-only"></p>
+
+  <div data-view="overview">
+  <section class="header-card">
+    <div class="row spread">
+      <h2 class="flush" id="card-name"></h2>
+      <span id="status" class="pill"></span>
+    </div>
+    <p class="muted small" id="where"></p>
+    <div class="progress-row"><span id="pct"></span><span class="accent" id="people-count"></span></div>
+    <div class="progress" id="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100"><span></span></div>
+    <div class="mini-stats">
+      <div><div class="label" data-t="trips.statTotal"></div><div class="value" id="tile-total"></div></div>
+      <div><div class="label" data-t="trips.statPaid"></div><div class="value amount-get" id="tile-paid"></div></div>
+      <div><div class="label" data-t="trips.statDue"></div><div class="value" id="tile-due"></div></div>
+    </div>
+    <p class="small muted mt"><span data-t="dashboard.perPerson"></span>: <strong class="num" id="tile-avg"></strong></p>
+  </section>
+
+  <p class="notice good hidden" id="settled" data-t="dashboard.settledBanner"></p>
+  <section class="panel mt hidden edit-only" id="getting-started">
+    <h2 class="flush" data-t="dashboard.gettingStarted"></h2>
+    <ol class="steps">
+      <li id="step-people"><a id="step-people-link" data-t="dashboard.step1"></a></li>
+      <li id="step-costs"><a id="step-costs-link" data-t="dashboard.step2"></a></li>
+      <li id="step-share"><a id="step-share-link" data-t="dashboard.step3"></a></li>
+    </ol>
+  </section>
+
+  <div class="pair mt edit-only">
+    <a class="button soft" id="add-cost"><svg class="i sm" aria-hidden="true"><use href="/icons.svg#plus"/></svg><span data-t="dashboard.addCost"></span></a>
+    <a class="button soft" id="add-payment"><svg class="i sm" aria-hidden="true"><use href="/icons.svg#rupee"/></svg><span data-t="dashboard.recordPayment"></span></a>
+  </div>
+
+  <nav class="menu mt" id="menu" data-t-aria-label="nav.menu"></nav>
+
+  <section id="money-section" class="hidden">
+    <div class="section-head"><h2 data-t="dashboard.whereMoney"></h2></div>
+    <div class="panel donut-wrap">
+      <svg class="donut" id="donut" viewBox="0 0 120 120" role="img"></svg>
+      <ul class="legend" id="legend"></ul>
+    </div>
+  </section>
+
+  </div>
+
+  <section data-view="bookings" hidden>
+    <p class="muted small" data-t="dashboard.partHelp"></p>
+    <ul class="list" id="dues"></ul>
+    <p class="empty hidden" id="no-dues" data-t="dashboard.noDues"></p>
+    <p class="mt edit-only"><a class="button soft wide" id="add-cost-2"><svg class="i sm" aria-hidden="true"><use href="/icons.svg#plus"/></svg><span data-t="dashboard.addCost"></span></a></p>
+  </section>
+
+  <section data-view="people" hidden>
+    <p class="muted small" data-t="dashboard.howSplitHelp"></p>
+    <ul class="list person-plans" id="cards"></ul>
+  </section>
+
+  <section data-view="settle" hidden>
+    <p class="notice hidden" id="plan-note"></p>
+    <ul class="list" id="transfers"></ul>
+    <p class="empty hidden" id="no-transfers" data-t="dashboard.nobodyOwes"></p>
+    <p class="mt edit-only"><a class="button secondary wide" id="whatsapp" target="_blank" rel="noopener"><svg class="i sm" aria-hidden="true"><use href="/icons.svg#message"/></svg><span data-t="dashboard.shareWhatsApp"></span></a></p>
+  </section>
+
+  <section data-view="payments" hidden>
+    <p class="muted small" data-t="dashboard.paymentsHelp"></p>
+    <ul class="list" id="payments"></ul>
+    <p class="empty hidden" id="no-payments" data-t="dashboard.noPayments"></p>
+    <p class="mt edit-only"><a class="button soft wide" id="add-payment-2"><svg class="i sm" aria-hidden="true"><use href="/icons.svg#rupee"/></svg><span data-t="dashboard.recordPayment"></span></a></p>
+  </section>
+
+  <section data-view="activity" hidden>
+    <ul class="list" id="activity"></ul>
+    <p class="empty hidden" id="no-activity" data-t="dashboard.noActivity"></p>
+  </section>
+
+  <section data-view="settings" class="edit-only" hidden>
+  <div class="section-head" id="share"><h2 class="flush" data-t="dashboard.linkTitle"></h2></div>
+  <div class="panel">
+    <p class="small muted flush" data-t="dashboard.linkHelp"></p>
+    <input id="share-url" class="mt" readonly data-t-aria-label="dashboard.linkTitle">
+    <div class="pair mt">
+      <button type="button" id="copy-link"><svg class="i sm" aria-hidden="true"><use href="/icons.svg#copy"/></svg><span data-t="dashboard.copyLink"></span></button>
+      <button type="button" class="secondary" id="replace-link" data-t="dashboard.replaceLink"></button>
+    </div>
+  </div>
+
+  <div class="section-head"><h2 data-t="dashboard.settings"></h2></div>
+  <div class="settings" id="settings">
+    <form id="trip-form" class="form-card" novalidate>
+      <label for="t-name" data-t="trips.name"></label>
+      <input id="t-name" name="name" required maxlength="100">
+      <label for="t-place" data-t="trips.place"></label>
+      <input id="t-place" name="place" maxlength="100">
+      <div class="field-row">
+        <div><label for="t-start" data-t="trips.start"></label><input id="t-start" name="startDate" type="date"></div>
+        <div><label for="t-end" data-t="trips.end"></label><input id="t-end" name="endDate" type="date"></div>
+      </div>
+      <p class="error" id="trip-error" role="alert"></p>
+      <button class="wide mt" data-t="dashboard.editTrip"></button>
+      <div class="pair mt">
+        <button type="button" class="secondary" id="archive"></button>
+        <button type="button" class="danger" id="delete-trip" data-t="dashboard.deleteTrip"></button>
+      </div>
+    </form>
+  </div>
+  </section>
+</main>
+</body>
+</html>

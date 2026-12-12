@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" data-title="cost.addTitle">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#efe8fd">
+<title>TripHisaab</title>
+<link rel="stylesheet" href="/css/app.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script type="module" src="/js/pages/cost.js"></script>
+</head>
+<body class="loading">
+<header class="topbar">
+  <a class="round" id="back" href="/trips" data-t-aria-label="app.back"><svg class="i" aria-hidden="true"><use href="/icons.svg#chevron-left"/></svg></a>
+  <h1 class="title" id="heading" data-t="cost.addTitle"></h1>
+  <span></span>
+</header>
+<main>
+  <p class="notice hidden" id="no-people"><span data-t="dashboard.addPeopleFirst"></span> <a id="people-link" data-t="dashboard.people"></a></p>
+  <form id="form" novalidate>
+    <div class="form-card">
+      <label for="title" data-t="cost.title"></label>
+      <input id="title" name="title" required maxlength="100" autocomplete="off" data-t-placeholder="cost.titlePlaceholder">
+      <label for="total" data-t="cost.total"></label>
+      <div class="with-button">
+        <input id="total" name="total" inputmode="decimal" autocomplete="off" required aria-describedby="total-help">
+        <button type="button" class="soft" id="calc-open" aria-expanded="false" aria-controls="calc"><svg class="i sm" aria-hidden="true"><use href="/icons.svg#calculator"/></svg><span data-t="cost.calc"></span></button>
+      </div>
+      <div class="calc hidden" id="calc">
+        <p class="hint" data-t="cost.calcHint"></p>
+        <div class="calc-screen">
+          <output class="calc-expr" id="calc-expr"></output>
+          <output class="calc-result" id="calc-result" aria-live="polite"></output>
+        </div>
+        <div class="calc-keys">
+          <button type="button" data-key="clear" class="op" data-t-aria-label="cost.calcClear">C</button>
+          <button type="button" data-key="back" class="op" data-t-aria-label="cost.calcBack">⌫</button>
+          <button type="button" data-key="÷" class="op">÷</button>
+          <button type="button" data-key="×" class="op">×</button>
+          <button type="button" data-key="7">7</button>
+          <button type="button" data-key="8">8</button>
+          <button type="button" data-key="9">9</button>
+          <button type="button" data-key="−" class="op">−</button>
+          <button type="button" data-key="4">4</button>
+          <button type="button" data-key="5">5</button>
+          <button type="button" data-key="6">6</button>
+          <button type="button" data-key="+" class="op">+</button>
+          <button type="button" data-key="1">1</button>
+          <button type="button" data-key="2">2</button>
+          <button type="button" data-key="3">3</button>
+          <button type="button" data-key=".">.</button>
+          <button type="button" data-key="0" class="span2">0</button>
+          <button type="button" data-key="00">00</button>
+          <button type="button" data-key="000">000</button>
+        </div>
+        <button type="button" class="wide mt" id="calc-use" disabled></button>
+      </div>
+      <p class="hint" id="total-help" data-t="cost.totalHelp"></p>
+      <label data-t="cost.category"></label>
+      <div class="chips" role="radiogroup" data-t-aria-label="cost.category">
+        <label class="cat-stay"><input type="radio" name="category" value="stay"><span><svg class="i" aria-hidden="true"><use href="/icons.svg#cat-stay"/></svg><span data-t="categories.stay"></span></span></label>
+        <label class="cat-travel"><input type="radio" name="category" value="travel"><span><svg class="i" aria-hidden="true"><use href="/icons.svg#cat-travel"/></svg><span data-t="categories.travel"></span></span></label>
+        <label class="cat-transport"><input type="radio" name="category" value="transport"><span><svg class="i" aria-hidden="true"><use href="/icons.svg#cat-transport"/></svg><span data-t="categories.transport"></span></span></label>
+        <label class="cat-food"><input type="radio" name="category" value="food"><span><svg class="i" aria-hidden="true"><use href="/icons.svg#cat-food"/></svg><span data-t="categories.food"></span></span></label>
+        <label class="cat-activity"><input type="radio" name="category" value="activity"><span><svg class="i" aria-hidden="true"><use href="/icons.svg#cat-activity"/></svg><span data-t="categories.activity"></span></span></label>
+        <label class="cat-shopping"><input type="radio" name="category" value="shopping"><span><svg class="i" aria-hidden="true"><use href="/icons.svg#cat-shopping"/></svg><span data-t="categories.shopping"></span></span></label>
+        <label class="cat-other"><input type="radio" name="category" value="other" checked><span><svg class="i" aria-hidden="true"><use href="/icons.svg#cat-other"/></svg><span data-t="categories.other"></span></span></label>
+      </div>
+    </div>
+
+    <fieldset>
+      <legend data-t="cost.whoIsIn"></legend>
+      <div class="segmented" role="radiogroup" data-t-aria-label="cost.splitType">
+        <label><input type="radio" name="splitType" value="equal" checked><span data-t="cost.equal"></span></label>
+        <label><input type="radio" name="splitType" value="exact"><span data-t="cost.exact"></span></label>
+        <label><input type="radio" name="splitType" value="shares"><span data-t="cost.shares"></span></label>
+      </div>
+      <p class="hint hidden" id="shares-help" data-t="cost.sharesHelp"></p>
+      <div class="select-all">
+        <button type="button" class="quiet" id="all" data-t="cost.all"></button>
+        <button type="button" class="quiet" id="none" data-t="cost.none"></button>
+      </div>
+      <div id="people"></div>
+      <p class="hint" id="split-status" aria-live="polite"></p>
+    </fieldset>
+
+    <fieldset>
+      <legend data-t="cost.paidNow"></legend>
+      <p class="hint" data-t="cost.paidNowHelp"></p>
+      <div class="field-row">
+        <div>
+          <label for="payer" data-t="cost.paidBy"></label>
+          <select id="payer" name="payer"></select>
+        </div>
+        <div>
+          <label for="paid" data-t="cost.amount"></label>
+          <input id="paid" name="paid" inputmode="decimal" autocomplete="off">
+        </div>
+      </div>
+      <p class="hint" id="paid-so-far"></p>
+    </fieldset>
+
+    <fieldset>
+      <legend data-t="cost.restLegend"></legend>
+      <p class="rest-line" id="rest-amount" aria-live="polite"></p>
+      <label for="vendor"><span data-t="cost.vendor"></span> <span class="muted">(<span data-t="app.optional"></span>)</span></label>
+      <input id="vendor" name="vendor" maxlength="100" autocomplete="off" data-t-placeholder="cost.vendorPlaceholder">
+      <label for="due" data-t="cost.dueDate"></label>
+      <input id="due" name="dueDate" type="date">
+      <label for="planned" data-t="cost.whoPaysRest"></label>
+      <select id="planned" name="planned"></select>
+    </fieldset>
+
+    <p class="error" id="error" role="alert"></p>
+    <button class="wide mt" id="save" data-t="app.save"></button>
+    <button type="button" class="danger wide mt hidden" id="delete" data-t="app.delete"></button>
+  </form>
+</main>
+</body>
+</html>
