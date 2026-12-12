@@ -4,8 +4,7 @@ import { session, api } from './api.js';
 import { $ } from './dom.js';
 
 export async function startPage({ needsLogin = false, guestOnly = false } = {}) {
-  await loadStrings();
-  const { user } = await session();
+  const [, { user }] = await Promise.all([loadStrings(), session()]);
   if (needsLogin && !user) {
     location.replace(`/login?next=${encodeURIComponent(location.pathname + location.search)}`);
     return new Promise(() => {});

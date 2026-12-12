@@ -6,7 +6,7 @@ import path from 'node:path';
 import mongoose from 'mongoose';
 import { Trip } from '../models/index.js';
 import { notFound } from '../lib/http.js';
-import { loadTripData, compute, lastUpdated } from '../services/tripData.js';
+import { loadTripData, compute, lastUpdated, recentActivity } from '../services/tripData.js';
 import { publicCard, publicTrip, publicSummary, visiblePeople } from '../services/summary.js';
 
 const TOKEN = /^[A-Za-z0-9_-]{22}$/;
@@ -41,7 +41,8 @@ export function publicApiRoutes() {
   // The whole trip, view only.
   router.get('/:token/summary', async (req, res) => {
     const trip = await tripByToken(req.params.token);
-    res.json(await publicSummary(req, trip, await loadTripData(trip._id)));
+    const [data, activity] = await Promise.all([loadTripData(trip._id), recentActivity(trip._id)]);
+    res.json(await publicSummary(req, trip, data, activity));
   });
 
   router.get('/:token/:memberId', async (req, res) => {

@@ -1,10 +1,9 @@
-import { ActivityLog } from '../models/index.js';
 import { buildCard, personPlan, planMessage, transferReasons, whatsappLink } from '../money/card.js';
 import { toDay } from '../lib/dates.js';
-import { compute, tripStatus, tripJson, shareUrlFor, lastUpdated } from './tripData.js';
+import { compute, tripStatus, tripJson, shareUrlFor, lastUpdated, recentActivity } from './tripData.js';
 
 /** Everything the organizer dashboard needs, worked out by the engine. */
-export async function organizerSummary(req, trip, data) {
+export async function organizerSummary(req, trip, data, activity = null) {
   const result = compute(data);
   const shareUrl = shareUrlFor(req, trip);
   const members = data.members.map((m) => ({
@@ -35,7 +34,7 @@ export async function organizerSummary(req, trip, data) {
     method: p.method,
     note: p.note ?? '',
   }));
-  const activity = await ActivityLog.find({ tripId: trip._id }).sort({ createdAt: -1 }).limit(100).lean();
+  activity ??= await recentActivity(trip._id);
   const message = planMessage({ tripName: trip.name, result, members, shareUrl });
 
   return {
@@ -63,8 +62,8 @@ const strip = (p) => (p ? { sharePaise: p.sharePaise, towardBookingsPaise: p.tow
  * The whole trip for the shared link: the same as the owner sees, but view only.
  * No phone numbers or UPI IDs, and no WhatsApp message. isOwner lets the owner jump to the editable page.
  */
-export async function publicSummary(req, trip, data) {
-  const full = await organizerSummary(req, trip, data);
+export async function publicSummary(req, trip, data, activity = null) {
+  const full = await organizerSummary(req, trip, data, activity);
   const { whatsapp: _w, ...rest } = full;
   return {
     ...rest,

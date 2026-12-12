@@ -2,10 +2,11 @@ import { Router } from 'express';
 import { z } from 'zod';
 import { Trip, Member, Cost, Payment, deleteTripCascade } from '../models/index.js';
 import { newShareToken } from '../models/Trip.js';
-import { parse } from '../lib/http.js';
+import { parse, notFound } from '../lib/http.js';
 import { dateField, optionalText, requiredText } from '../lib/schemas.js';
 import { requireLogin } from '../middleware/auth.js';
-import { ownedTrip, loadTripData, compute, tripStatus, tripJson, logActivity } from '../services/tripData.js';
+import mongoose from 'mongoose';
+import { ownedTrip, loadTripData, recentActivity, compute, tripStatus, tripJson, logActivity } from '../services/tripData.js';
 import { organizerSummary } from '../services/summary.js';
 import { t } from '../strings/index.js';
 import { notifyTrip } from '../live.js';
@@ -71,8 +72,11 @@ export function tripRoutes() {
   });
 
   router.get('/trips/:id/summary', async (req, res) => {
-    const trip = await ownedTrip(req, req.params.id);
-    res.json(await organizerSummary(req, trip, await loadTripData(trip._id)));
+    // Owner check, trip data and activity in one go; the data is only used if the owner check passes.
+    const id = req.params.id;
+    if (!mongoose.isValidObjectId(id)) throw notFound();
+    const [trip, data, activity] = await Promise.all([ownedTrip(req, id), loadTripData(id), recentActivity(id)]);
+    res.json(await organizerSummary(req, trip, data, activity));
   });
 
   router.patch('/trips/:id', async (req, res) => {

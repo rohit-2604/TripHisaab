@@ -8,6 +8,11 @@ import { watchTrip, flash } from '../live.js';
 // trip's owner (logged in, on /trip?id=…) can change anything.
 const token = location.pathname.match(/^\/t\/([A-Za-z0-9_-]{22})\/?$/)?.[1] ?? null;
 const viewOnly = Boolean(token);
+// Ask for the trip's data now, while the page's text and login check load.
+const firstLoad = viewOnly
+  ? api('GET', `/api/public/${token}/summary`)
+  : params().get('id') ? api('GET', `/api/trips/${params().get('id')}/summary`) : null;
+firstLoad?.catch(() => {}); // handled when awaited below
 await startPage({ needsLogin: !viewOnly });
 if (viewOnly) {
   for (const el of $$('.edit-only')) el.remove();
@@ -51,9 +56,9 @@ const txn = (tile, title, meta, end, attrs = {}) =>
   h(attrs.href ? 'a' : 'div', { class: 'txn', ...attrs }, tile, h('div', { class: 'body' }, h('div', { class: 'title' }, title), meta ? h('div', { class: 'meta' }, meta) : null), end);
 
 /** quiet: a live refresh; if it fails, keep showing what we have (the next change retries). */
-async function load({ quiet = false } = {}) {
+async function load({ quiet = false, first = null } = {}) {
   try {
-    s = await api('GET', viewOnly ? `/api/public/${token}/summary` : `/api/trips/${tripId}/summary`);
+    s = await (first ?? api('GET', viewOnly ? `/api/public/${token}/summary` : `/api/trips/${tripId}/summary`));
   } catch (err) {
     if (!quiet) pageError(err.message);
     return;
@@ -475,7 +480,7 @@ $('#delete-trip').addEventListener('click', async () => {
 });
 }
 
-await load();
+await load({ first: firstLoad });
 // On the share link, redraw as soon as the owner changes anything.
 if (viewOnly) {
   watchTrip(token, {

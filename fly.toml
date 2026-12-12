@@ -1,7 +1,7 @@
 # Fly.io settings. Secrets (MONGODB_URI, MONGODB_DB, SESSION_SECRET, APP_URL) are set with
 # `fly secrets set`, never here. Deploy with `fly deploy`.
 app = "triphisaab"
-primary_region = "iad"
+primary_region = "bom"   # Mumbai: next to the Atlas cluster and the people using it
 
 [build]
   dockerfile = "Dockerfile"

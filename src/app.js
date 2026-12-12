@@ -54,6 +54,14 @@ export function createApp({
   );
   app.use(express.json({ limit: '100kb' }));
 
+  // Pages, CSS, JS and icons need no login, so they are served before the session is looked up:
+  // no database round trip for every file. Cached for an hour in production.
+  const cache = production ? '1h' : 0;
+  app.use(publicPageRoutes(publicDir));
+  app.get('/js/format.js', (_req, res) => res.sendFile(path.join(here, 'money', 'format.js'), { maxAge: cache }));
+  app.get('/strings/en.json', (_req, res) => res.sendFile(path.join(here, 'strings', 'en.json'), { maxAge: cache }));
+  app.use(express.static(publicDir, { extensions: ['html'], maxAge: cache }));
+
   app.use(
     session({
       name: 'th.sid',
@@ -65,6 +73,7 @@ export function createApp({
         dbName: mongoose.connection.name,
         collectionName: 'sessions',
         ttl: THIRTY_DAYS / 1000,
+        touchAfter: 24 * 60 * 60, // refresh a login's expiry at most once a day, not a write per request
       }),
       // Secure cookies need HTTPS. COOKIE_SECURE=false lets you try a production build on http://localhost.
       cookie: { httpOnly: true, secure: production && process.env.COOKIE_SECURE !== 'false', sameSite: 'lax', maxAge: THIRTY_DAYS },
@@ -78,11 +87,6 @@ export function createApp({
   app.use('/api', tripRoutes(), memberRoutes(), costRoutes(), paymentRoutes());
   app.use('/api', (_req, _res, next) => next(notFound()));
 
-  // Pages: plain HTML, CSS and JS. Shared code the browser also uses is served from src.
-  app.use(publicPageRoutes(publicDir));
-  app.get('/js/format.js', (_req, res) => res.sendFile(path.join(here, 'money', 'format.js')));
-  app.get('/strings/en.json', (_req, res) => res.sendFile(path.join(here, 'strings', 'en.json')));
-  app.use(express.static(publicDir, { extensions: ['html'], maxAge: production ? '1h' : 0 }));
   app.use((_req, res) => res.status(404).sendFile(path.join(publicDir, '404.html')));
 
   app.use(errorHandler);

@@ -32,6 +32,9 @@ export async function loadTripData(tripId) {
   return { members, costs, payments };
 }
 
+/** The latest activity lines for a trip (newest first). */
+export const recentActivity = (tripId) => ActivityLog.find({ tripId }).sort({ createdAt: -1 }).limit(100).lean();
+
 const str = (v) => (v == null ? null : String(v));
 
 /** Database documents -> engine input. */
