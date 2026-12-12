@@ -9,7 +9,7 @@ const port = Number(process.env.PORT) || 3000;
 await connectDb();
 const server = http.createServer(createApp());
 const live = attachLive(server); // ws://…/ws: share-link pages refresh when the owner changes something
-server.listen(port, () => console.log(`TripHisaab running on http://localhost:${port}`));
+server.listen(port, () => console.log(`TripHisaab listening on port ${port} (all network interfaces)`));
 
 for (const signal of ['SIGINT', 'SIGTERM']) {
   process.on(signal, () => {
