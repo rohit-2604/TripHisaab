@@ -82,8 +82,14 @@ try {
   ];
 
   const work = [];
-  for (const [name, docs, scope] of plan) {
-    const existing = new Map((await dst.collection(name).find({ _id: { $in: docs.map((d) => d._id) } }).toArray()).map((d) => [String(d._id), d]));
+  for (const [name, list, scope] of plan) {
+    const existing = new Map((await dst.collection(name).find({ _id: { $in: list.map((d) => d._id) } }).toArray()).map((d) => [String(d._id), d]));
+    // A password already in production stays: logging in there re-saves it at full strength,
+    // and the local copy may be the weaker development one.
+    const docs = name !== 'users' ? list : list.map((d) => {
+      const there = existing.get(String(d._id));
+      return there?.passwordHash ? { ...d, passwordHash: there.passwordHash } : d;
+    });
     const added = docs.filter((d) => !existing.has(String(d._id)));
     const changed = docs.filter((d) => existing.has(String(d._id)) && !same(existing.get(String(d._id)), d));
     // Inside the copied trips, anything production has that local no longer has was deleted locally.
